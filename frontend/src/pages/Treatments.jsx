@@ -321,21 +321,6 @@ function TreatmentsView({ AYURVEDA, PACKAGES, HOMEO }) {
 
           <RelaxationSlider />
 
-          {/* <motion.div className="mihmc-tr-packages" {...fade(0, 0, 32)}>
-            <h3><T k="treatments.treatments-page.specialised-care-packages-06d6" d={"Specialised Care Packages"} /></h3>
-            <ul>
-              {PACKAGES.map((p) => (
-                <li key={p.title}>
-                  <img src={p.img} alt="" loading="lazy" />
-                  <div>
-                    <strong>{p.title}</strong>
-                    <span>{p.text}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </motion.div> */}
-
           <motion.div className="mihmc-tr-packages" {...fade(0, 0, 32)}>
             <h3>
               <T
@@ -345,8 +330,8 @@ function TreatmentsView({ AYURVEDA, PACKAGES, HOMEO }) {
             </h3>
 
             <ul>
-              {PACKAGES.map((p) => (
-                <li key={p.title}>
+              {PACKAGES.map((p, i) => (
+                <li key={`${p.title}-${i}`}>
                   <img src={p.img} alt={p.title} loading="lazy" />
 
                   <div className="mihmc-tr-package-info">
@@ -359,7 +344,7 @@ function TreatmentsView({ AYURVEDA, PACKAGES, HOMEO }) {
                     className="mihmc-tr-view-btn"
                     onClick={() => setSelectedPackage(p)}
                   >
-                    View Details <ArrowRight size={16} />
+                    <T k="treatments.treatments-page.view-details-pkg1" d={"View Details"} /> <ArrowRight size={16} />
                   </button>
                 </li>
               ))}
@@ -416,7 +401,8 @@ function TreatmentsView({ AYURVEDA, PACKAGES, HOMEO }) {
                     <div className="mihmc-tr-modal-line"></div>
 
                     <p>
-                      {PACKAGE_DETAILS[selectedPackage.title]?.description ||
+                      {selectedPackage.detail ||
+                        PACKAGE_DETAILS[selectedPackage.title]?.description ||
                         selectedPackage.text}
                     </p>
 
@@ -427,6 +413,7 @@ function TreatmentsView({ AYURVEDA, PACKAGES, HOMEO }) {
                       <div className="mihmc-tr-benefits-list">
 
                         {(
+                          (selectedPackage.points?.length > 0 && selectedPackage.points) ||
                           PACKAGE_DETAILS[selectedPackage.title]?.benefits || [
                             "Personalised Care",
                             "Expert Guidance",
@@ -463,7 +450,7 @@ function TreatmentsView({ AYURVEDA, PACKAGES, HOMEO }) {
                       className="mihmc-tr-modal-contact"
                       onClick={() => setSelectedPackage(null)}
                     >
-                      Get in Touch
+                      <T k="treatments.treatments-page.get-in-touch-pkg2" d={"Get in Touch"} />
                     <ArrowRight size={21} />
                   </a>
 

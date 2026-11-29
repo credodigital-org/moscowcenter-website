@@ -609,6 +609,18 @@ export const TEXT_MANIFEST = [
   "text": "Specialised Care Packages"
  },
  {
+  "key": "treatments.treatments-page.view-details-pkg1",
+  "page": "treatments",
+  "section": "Treatments page",
+  "text": "View Details"
+ },
+ {
+  "key": "treatments.treatments-page.get-in-touch-pkg2",
+  "page": "treatments",
+  "section": "Treatments page",
+  "text": "Get in Touch"
+ },
+ {
   "key": "treatments.treatments-page.find-the-right-treatment-f-f694",
   "page": "treatments",
   "section": "Treatments page",
