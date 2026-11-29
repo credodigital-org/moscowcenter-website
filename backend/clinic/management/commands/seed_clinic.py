@@ -204,10 +204,22 @@ HOME_CARDS = {
 }
 
 PACKAGES = [
-    ("Obesity Management", "Individualised weight-management support.", "treatments/package-obesity.png"),
-    ("Postnatal Care", "Personalised care after childbirth.", "treatments/package-postnatal.png"),
-    ("Neck Pain Care", "Traditional therapies selected after assessment.", "treatments/package-neck.png"),
-    ("Back Pain Care", "Individualised support for back discomfort.", "treatments/package-back.png"),
+    ("Obesity Management", "Individualised weight-management support.", "treatments/package-obesity.png",
+     "Receive personalised support for healthy weight management with our expert team. Our program includes dietary guidance, lifestyle coaching and ongoing monitoring to help you work towards your wellness goals.",
+     ["Personalised Treatment Plan", "Dietary & Nutritional Guidance", "Lifestyle Modification Support",
+      "Physical Activity Recommendations", "Regular Progress Monitoring", "Expert Wellness Support"]),
+    ("Postnatal Care", "Personalised care after childbirth.", "treatments/package-postnatal.png",
+     "A personalised postnatal care program designed to support mothers after childbirth through traditional therapies, relaxation and individualised wellness guidance.",
+     ["Personalised Postnatal Care", "Traditional Relaxation Therapies", "Maternal Wellness Guidance",
+      "Individual Care Plan", "Recovery Support", "Expert Wellness Support"]),
+    ("Neck Pain Care", "Traditional therapies selected after assessment.", "treatments/package-neck.png",
+     "Individualised care for neck discomfort using traditional therapies selected following an initial assessment. Treatment approaches are tailored to individual needs.",
+     ["Initial Health Assessment", "Personalised Therapy Plan", "Muscle Relaxation Support",
+      "Neck Mobility Guidance", "Individual Care Plan", "Expert Wellness Support"]),
+    ("Back Pain Care", "Individualised support for back discomfort.", "treatments/package-back.png",
+     "A personalised care approach for back discomfort, with traditional therapies selected according to individual assessment and wellness requirements.",
+     ["Personalised Assessment", "Traditional Therapies", "Back Relaxation Support",
+      "Individual Care Plan", "Mobility Guidance", "Expert Wellness Support"]),
 ]
 
 HOMEOPATHY = [
@@ -359,8 +371,9 @@ class Command(BaseCommand):
                  detail=item["detail"], points="\n".join(item["points"]),
                  image=f"treatments/{item['img']}.png", **extra)
 
-        for title, description, image in PACKAGES:
-            make(title=title, category="package", description=description, image=image)
+        for title, description, image, detail, points in PACKAGES:
+            make(title=title, category="package", description=description, image=image,
+                 detail=detail, points="\n".join(points))
 
         for title, tag, description, chips, image in HOMEOPATHY:
             make(title=title, category="homeopathy", tag=tag, description=description, chips=chips, image=image)

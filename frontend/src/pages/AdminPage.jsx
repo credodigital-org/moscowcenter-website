@@ -62,6 +62,24 @@ const doctorFields = [
   { name: "is_published", label: "Published on the website", type: "checkbox" },
 ];
 
+/* Specialised Care Packages (Treatments page): the list row + the "View Details" popup. */
+const packageFields = [
+  { type: "heading", label: "Package card (the row on the page)" },
+  { name: "title", label: "Package name", required: true, help: "e.g. Stress Relief Package" },
+  { name: "description", label: "Short tagline", help: "One line under the name, e.g. Release stress. Restore your inner balance." },
+  { name: "image", label: "Package image", type: "image", help: "Shown on the row and at the top of the popup." },
+  { name: "image_alt", label: "Image description (for accessibility)" },
+
+  { type: "heading", label: "‘View Details’ popup" },
+  { name: "detail", label: "Popup description", type: "textarea", rows: 5, help: "The paragraph shown under the package name. Leave empty to reuse the short tagline." },
+  { name: "points", label: "Popup benefits (checklist)", type: "textarea", rows: 7, help: "One benefit per line. Each line becomes a tick in the popup." },
+
+  { type: "heading", label: "Publishing" },
+  { name: "show_on_page", label: "Show on the Treatments page", type: "checkbox" },
+  { name: "order", label: "Order", type: "number", help: "Smaller numbers appear first." },
+  { name: "is_published", label: "Published on the website", type: "checkbox" },
+];
+
 const treatmentFields = [
   { type: "heading", label: "Treatment" },
   { name: "title", label: "Title", required: true },
@@ -85,9 +103,9 @@ const treatmentFields = [
   { name: "image", label: "Image", type: "image" },
   { name: "image_alt", label: "Image description (for accessibility)" },
 
-  { type: "heading", label: "Relaxation therapy — back of the card" },
-  { name: "detail", label: "Detailed description", type: "textarea", rows: 4 },
-  { name: "points", label: "Benefits", type: "textarea", rows: 5, help: "One benefit per line." },
+  { type: "heading", label: "Relaxation card back / Care Package ‘View Details’ popup" },
+  { name: "detail", label: "Detailed description", type: "textarea", rows: 4, help: "Relaxation therapies: back of the card. Packages: the popup paragraph." },
+  { name: "points", label: "Benefits", type: "textarea", rows: 5, help: "One benefit per line (back of the card / popup checklist)." },
 
   { type: "heading", label: "Where it appears" },
   { name: "show_on_page", label: "Show on the Treatments page", type: "checkbox" },
@@ -971,6 +989,14 @@ const SECTIONS = [
               renderMeta={(t) => `${categoryLabels[t.category] || t.category}${t.show_on_home ? " · on home page" : ""}${t.show_on_page ? "" : " · hidden from Treatments page"}`}
               filter={{ field: "category", allLabel: "All categories", options: Object.entries(categoryLabels) }}
               intro="Every treatment card: Ayurveda treatments, relaxation therapies, packages and the homeopathy approach." />
+          ) },
+          { key: "packages", label: "Care Packages", render: () => (
+            <ResourcePanel endpoint="treatments" noun="care package" nounPlural="care packages" fields={packageFields}
+              defaults={{ show_on_page: true, show_on_home: false, order: 0, is_published: true }}
+              createData={{ category: "package" }} where={(t) => t.category === "package"}
+              renderMeta={(t) => `${(t.points_list || []).length} benefits in popup${t.detail ? "" : " · no popup description yet"}${t.show_on_page ? "" : " · hidden from Treatments page"}`}
+              emptyText="No care packages yet. Click “+ Add care package” to create one."
+              intro="The ‘Specialised Care Packages’ list on the Treatments page. Edit each package’s name, tagline and image, and what its ‘View Details’ popup shows (description and benefits). The section heading and the ‘View Details’ / ‘Get in Touch’ button labels are under Page text." />
           ) },
           { key: "text", label: "Page text", render: () => <TextPanel page="treatments" intro="Every heading, paragraph, button and list on the Treatments page." /> },
         ]}

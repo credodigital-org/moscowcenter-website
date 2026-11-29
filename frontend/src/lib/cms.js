@@ -208,6 +208,9 @@ export function mapTreatmentCard(t) {
     sub: t.subtitle,
     text: t.description,
     chips: t.chips_list || [],
+    // "View Details" popup of the Specialised Care Packages (admin: Treatments Page → Care Packages)
+    detail: t.detail || "",
+    points: t.points_list || [],
   };
 }
 
