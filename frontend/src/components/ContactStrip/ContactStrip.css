@@ -308,3 +308,66 @@
 .contact-location .contact-strip-icon {
   flex-shrink: 0;
 }
+
+
+/* WhatsApp styling */
+
+.contact-whatsapp {
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 250ms ease, transform 250ms ease;
+}
+
+.contact-whatsapp:hover {
+  color: #d4a94f;
+  transform: translateY(-2px);
+}
+
+.contact-whatsapp .contact-strip-icon {
+  flex-shrink: 0;
+  transition: transform 300ms ease;
+}
+
+.contact-whatsapp:hover .contact-strip-icon {
+  transform: scale(1.15);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .contact-top-container {
+    gap: 12px;
+  }
+
+  .contact-whatsapp {
+    font-size: 10px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .contact-top-container {
+    gap: 7px;
+    padding: 0 5px;
+  }
+
+  .contact-top-item {
+    font-size: 8px;
+    gap: 3px;
+  }
+
+  .contact-top-item svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media (max-width: 350px) {
+  .contact-top-container {
+    gap: 5px;
+  }
+
+  .contact-top-item {
+    font-size: 7px;
+  }
+}
