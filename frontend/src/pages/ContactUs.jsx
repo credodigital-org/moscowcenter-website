@@ -415,7 +415,7 @@ export default function ContactUs() {
               <Phone size={11} /> CALL CLINIC ({PHONE})
             </a>
             <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="mihmc-ct-btn ghost">
-              <MessageCircle size={11} /> WHATSAPP US ({site.phone ?? "+971 507800163"})
+              <MessageCircle size={11} /> WHATSAPP US ({site.whatsapp ?? site.phone ?? "+971 507800163"})
             </a>
           </div>
 

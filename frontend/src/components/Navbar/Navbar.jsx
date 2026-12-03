@@ -170,7 +170,7 @@ export default function Navbar() {
             >
               <T k="site.navigation-bar.book-a-consultation-685a" d={"Book a Consultation"} /></a>
 
-            <a href="tel:+971026310746" className="moscow-header-btn call-btn">
+            <a href={site.landlineTel} className="moscow-header-btn call-btn">
               <T k="site.navigation-bar.call-us-8420" d={"Call Us"} /></a>
 
             <button

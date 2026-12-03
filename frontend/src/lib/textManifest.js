@@ -1577,12 +1577,21 @@ export const TEXT_MANIFEST = [
   "setting": true
  },
  {
+  "key": "site.landline",
+  "page": "site",
+  "section": "Contact details & announcement",
+  "text": "+971 02 631 0746",
+  "label": "Clinic landline",
+  "help": "Dialled by the \"Call Us\" button in the website header.",
+  "setting": true
+ },
+ {
   "key": "site.whatsapp",
   "page": "site",
   "section": "Contact details & announcement",
   "text": "+971 50 780 0163",
   "label": "WhatsApp number",
-  "help": "Used by the floating WhatsApp button and the WhatsApp buttons on the About, Services and Contact pages.",
+  "help": "Used by the top strip, the floating WhatsApp button, the footer icon and the WhatsApp buttons on the About, Services and Contact pages.",
   "setting": true
  },
  {

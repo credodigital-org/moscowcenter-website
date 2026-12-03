@@ -48,7 +48,7 @@ export default function ContactStrip() {
 
   const phone = useTypingText(site.phone ?? phoneText, 65, 300);
   const location = useTypingText(site.location ?? locationText, 45, 1200);
-  const whatsapp = useTypingText(whatsappText, 55, 800);
+  const whatsapp = useTypingText(site.whatsapp ?? whatsappText, 55, 800);
 
   return (
     <div className="contact-top-bar">
@@ -74,7 +74,7 @@ export default function ContactStrip() {
 
         {/* WhatsApp */}
         <a
-          href={whatsappLink}
+          href={site.waLink ?? whatsappLink}
           className="contact-top-item contact-whatsapp"
           target="_blank"
           rel="noopener noreferrer"
