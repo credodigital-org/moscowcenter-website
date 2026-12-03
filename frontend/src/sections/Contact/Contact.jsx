@@ -107,7 +107,7 @@ export default function Contact() {
                 <div className="healthcare-contact-item-content">
                   <h3><T k="home.contact-section.telephone-whatsapp-b52d" d={"TELEPHONE & WHATSAPP"} /></h3>
                   <a href={site.tel ?? "tel:+971 50 780 0163"}>{site.phone ?? "+971 50 780 0163"}</a>
-                  <p>WhatsApp: {site.phone ?? "+971 50 780 0163"}</p>
+                  <p>WhatsApp: {site.whatsapp ?? site.phone ?? "+971 50 780 0163"}</p>
                 </div>
               </motion.div>
 
